@@ -1,0 +1,17 @@
+# Linux (systemd de usuario). Copia a ~/.config/systemd/user/buscachamba.service
+# y ajusta la ruta. Luego:
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now buscachamba
+#   loginctl enable-linger $USER     # para que siga corriendo sin sesión abierta
+[Unit]
+Description=BuscaChamba
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/buscachamba
+ExecStart=%h/buscachamba/.venv/bin/python main.py correr
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target
