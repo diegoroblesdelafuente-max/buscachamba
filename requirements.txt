@@ -1,0 +1,6 @@
+requests>=2.31
+beautifulsoup4>=4.12
+python-dotenv>=1.0
+pyperclip>=1.8
+mysql-connector-python>=8.3   # solo si usas DB_TIPO=mysql
+pytest>=8.0                   # solo para correr las pruebas
